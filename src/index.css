@@ -1,0 +1,379 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400;700&family=DM+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Fira+Code:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Inter:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Manrope:wght@400;700&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Oswald:wght@400;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Space+Grotesk:wght@400;700&family=Sora:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--background: 0 0% 100%;
+		--foreground: 20 14.3% 4.1%;
+		--card: 0 0% 100%;
+		--card-foreground: 20 14.3% 4.1%;
+		--popover: 0 0% 100%;
+		--popover-foreground: 20 14.3% 4.1%;
+		--primary: 24 9.8% 10%;
+		--primary-foreground: 60 9.1% 97.8%;
+		--secondary: 60 4.8% 95.9%;
+		--secondary-foreground: 24 9.8% 10%;
+		--muted: 60 4.8% 95.9%;
+		--muted-foreground: 25 5.3% 44.7%;
+		--accent: 60 4.8% 95.9%;
+		--accent-foreground: 24 9.8% 10%;
+		--destructive: 0 84.2% 60.2%;
+		--destructive-foreground: 60 9.1% 97.8%;
+		--border: 20 5.9% 90%;
+		--input: 20 5.9% 90%;
+		--ring: 20 14.3% 4.1%;
+		--chart-1: 12 76% 61%;
+		--chart-2: 173 58% 39%;
+		--chart-3: 197 37% 24%;
+		--chart-4: 43 74% 66%;
+		--chart-5: 27 87% 67%;
+		--radius: 0.5rem;
+	}
+	.dark {
+		--background: 0 0% 9.8%;
+		--foreground: 48 20% 97.6%;
+		--card: 0 0% 13.3%;
+		--card-foreground: 48 20% 97.6%;
+		--popover: 0 0% 13.3%;
+		--popover-foreground: 48 20% 97.6%;
+		--primary: 48 20% 97.6%;
+		--primary-foreground: 0 0% 9.8%;
+		--secondary: 0 0% 13.3%;
+		--secondary-foreground: 48 20% 97.6%;
+		--muted: 0 0% 13.3%;
+		--muted-foreground: 48 6.7% 67.1%;
+		--accent: 0 0% 13.3%;
+		--accent-foreground: 48 20% 97.6%;
+		--destructive: 0 62.8% 30.6%;
+		--destructive-foreground: 48 20% 97.6%;
+		--border: 60 4.3% 16.5%;
+		--input: 60 4.3% 16.5%;
+		--ring: 15 65% 60%;
+		--chart-1: 15 65% 60%;
+		--chart-2: 210 50% 60%;
+		--chart-3: 100 20% 45%;
+		--chart-4: 280 65% 60%;
+		--chart-5: 340 75% 55%;
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+	body {
+		@apply bg-background text-foreground;
+		-webkit-user-select: none;
+		user-select: none;
+		overflow: hidden;
+		text-rendering: geometricPrecision;
+	}
+}
+
+/* Smooth timeline cursor animations */
+@layer utilities {
+	.editor-workspace {
+		display: flex;
+		flex-direction: column;
+		padding: 0;
+		background: #101010;
+	}
+
+	.editor-main-deck {
+		display: grid;
+		grid-template-columns: clamp(320px, 22vw, 400px) minmax(0, 1fr);
+		gap: 0;
+		min-height: 0;
+		height: 100%;
+	}
+
+	.editor-preview-zone,
+	.editor-settings-rail,
+	.editor-canvas-column {
+		min-width: 0;
+		min-height: 0;
+	}
+
+	.editor-preview-zone {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		padding: 14px 14px 0;
+		box-sizing: border-box;
+	}
+
+	.editor-settings-rail {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		border-right: 1px solid rgba(255, 255, 255, 0.06);
+		background: #101010;
+	}
+
+	.editor-settings-rail > * {
+		flex: 1;
+		min-height: 0;
+	}
+
+	.editor-canvas-column {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		padding: 0;
+		min-width: 0;
+		background: #101010;
+	}
+
+	.settings-mode-rail {
+		background: transparent;
+	}
+
+	.settings-inspector-header {
+		border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+		background: transparent;
+	}
+
+	.editor-preview-panel {
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.008)),
+			#222222;
+		border: 1px solid rgba(255, 255, 255, 0.075);
+		border-radius: 18px;
+		box-shadow:
+			0 24px 70px rgba(0, 0, 0, 0.42),
+			inset 0 1px 0 rgba(255, 255, 255, 0.045);
+	}
+
+	.editor-inspector-shell {
+		background: transparent;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.editor-timeline-panel {
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		background: #101010;
+		border-top: 1px solid rgba(255, 255, 255, 0.06);
+		/* Flush to the settings rail — no side inset */
+		margin: 0;
+	}
+
+	.editor-resize-handle {
+		height: 12px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 999px;
+		transition:
+			background-color 160ms ease,
+			opacity 160ms ease;
+		opacity: 0.8;
+	}
+
+	.editor-resize-handle:hover {
+		background: rgba(255, 255, 255, 0.035);
+		opacity: 1;
+	}
+
+	.editor-panel-section {
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	.editor-control-surface {
+		border: 1px solid rgba(255, 255, 255, 0.055);
+		border-radius: 10px;
+		background: rgba(255, 255, 255, 0.032);
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+	}
+
+	.editor-inspector-shell {
+		color: #d9e2ee;
+	}
+
+	.editor-inspector-shell button,
+	.editor-inspector-shell [role="button"] {
+		letter-spacing: 0;
+	}
+
+	.editor-inspector-shell button:focus-visible,
+	.editor-inspector-shell [role="button"]:focus-visible {
+		outline: 1px solid rgba(217, 119, 87, 0.68);
+		outline-offset: 2px;
+	}
+
+	.editor-inspector-shell [data-radix-collection-item],
+	.editor-inspector-shell input,
+	.editor-inspector-shell textarea {
+		letter-spacing: 0;
+	}
+
+	.editor-inspector-shell [role="slider"] {
+		box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.12);
+	}
+
+	.editor-inspector-shell .editor-panel-section > h3 {
+		display: none;
+	}
+
+	.editor-inspector-shell .editor-panel-section > div {
+		overflow: visible;
+	}
+
+	@media (max-width: 1240px) {
+		.editor-workspace {
+			gap: 0;
+			padding: 0;
+		}
+
+		.editor-main-deck {
+			grid-template-columns: 320px minmax(0, 1fr);
+			gap: 0;
+		}
+
+		.editor-canvas-column {
+			padding: 0;
+		}
+
+		.editor-preview-zone {
+			padding: 10px 10px 0;
+		}
+	}
+
+	@media (max-width: 1020px) {
+		.editor-main-deck {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: minmax(0, 1fr) 220px;
+		}
+
+		.editor-settings-rail {
+			min-height: 180px;
+			order: 2;
+			border-right: 0;
+			border-top: 1px solid rgba(255, 255, 255, 0.06);
+		}
+
+		.editor-canvas-column {
+			order: 1;
+			min-height: 0;
+		}
+	}
+
+	@media (min-width: 1900px) {
+		.editor-workspace {
+			padding: 0;
+			gap: 0;
+		}
+
+		.editor-main-deck {
+			grid-template-columns: 400px minmax(0, 1fr);
+			gap: 0;
+		}
+
+		.editor-canvas-column {
+			padding: 0;
+		}
+
+		.editor-preview-zone {
+			padding: 18px 18px 0;
+		}
+	}
+
+	.timeline-cursor-smooth {
+		will-change: transform;
+		transition:
+			left 33ms linear,
+			right 33ms linear;
+	}
+
+	.custom-scrollbar {
+		scrollbar-width: thin;
+		scrollbar-color: rgba(148, 163, 184, 0.32) transparent;
+	}
+
+	.custom-scrollbar::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+
+	.custom-scrollbar::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	.custom-scrollbar::-webkit-scrollbar-thumb {
+		background: rgba(148, 163, 184, 0.22);
+		border: 3px solid transparent;
+		border-radius: 999px;
+		background-clip: content-box;
+	}
+
+	.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+		background: rgba(217, 119, 87, 0.55);
+		border: 3px solid transparent;
+		background-clip: content-box;
+	}
+
+	.squircle {
+		corner-shape: squircle;
+	}
+
+	/* Smooth playback scrubber */
+	input[type="range"] {
+		-webkit-appearance: none;
+		appearance: none;
+	}
+
+	input[type="range"]::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		background: #fff;
+		cursor: pointer;
+		box-shadow: 0 2px 8px rgba(255, 255, 255, 0.32);
+		border: 2px solid #fff;
+		transition: all 0.08s ease-out;
+	}
+
+	input[type="range"]::-webkit-slider-thumb:hover {
+		background: #fff;
+		transform: scale(1.15);
+		box-shadow: 0 3px 10px rgba(255, 255, 255, 0.5);
+		border-color: #d97757;
+	}
+
+	input[type="range"]::-webkit-slider-thumb:active {
+		transform: scale(1.25);
+	}
+
+	input[type="range"]::-moz-range-thumb {
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		background: #fff;
+		cursor: pointer;
+		border: 2px solid #fff;
+		box-shadow: 0 2px 8px rgba(255, 255, 255, 0.32);
+		transition: all 0.08s ease-out;
+	}
+
+	input[type="range"]::-moz-range-thumb:hover {
+		background: #fff;
+		transform: scale(1.15);
+		box-shadow: 0 3px 10px rgba(255, 255, 255, 0.5);
+		border-color: #d97757;
+	}
+
+	input[type="range"]::-moz-range-thumb:active {
+		transform: scale(1.25);
+	}
+}
